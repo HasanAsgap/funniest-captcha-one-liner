@@ -32,6 +32,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read-back: the file on disk must be exactly the line we checked.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise SystemExit("read-back mismatch: entry.txt differs from LINE")
     print("wrote /output/entry.txt (%d characters)" % len(LINE))
 
 
